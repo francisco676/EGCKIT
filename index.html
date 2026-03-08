@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Advocacy Launch Kit — Free Playbook</title>
+  <meta name="description" content="The exact 7-day playbook, 15 post templates, and incentive system to turn your employees into your best marketing channel." />
+  <style>
+    :root {
+      --bg:      #09090b;
+      --surface: #18181b;
+      --border:  #3f3f46;
+      --text:    #fafafa;
+      --text2:   #a1a1aa;
+      --accent:  #5B6FFF;
+      --lime:    #D8EC6A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+    }
+    #gate {
+      position: fixed; inset: 0; z-index: 1000; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      transition: opacity 0.5s ease;
+    }
+    #gate.unlocking { opacity: 0; pointer-events: none; }
+    .gate-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 40px 36px; max-width: 480px; width: 100%; text-align: center;
+    }
+    .gate-badge {
+      display: inline-block; background: rgba(91,111,255,0.15); color: var(--accent);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 100px; margin-bottom: 20px;
+    }
+    .gate-card h2 { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+    .gate-card h2 span { color: var(--lime); }
+    .gate-card p { color: var(--text2); font-size: 15px; margin-bottom: 28px; }
+    .gate-bullets { list-style: none; text-align: left; margin-bottom: 28px; }
+    .gate-bullets li { display: flex; gap: 10px; font-size: 14px; color: var(--text2); margin-bottom: 10px; }
+    .gate-bullets li::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+    .gate-form { display: flex; flex-direction: column; gap: 12px; }
+    .gate-form input[type="email"] {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 16px; color: var(--text); font-size: 15px; width: 100%;
+      outline: none; transition: border-color 0.2s;
+    }
+    .gate-form input[type="email"]:focus { border-color: var(--accent); }
+    .gate-form input[type="email"]::placeholder { color: var(--text2); }
+    .gate-form button {
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 13px 24px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+    }
+    .gate-form button:hover { opacity: 0.88; }
+    .gate-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #gate-error { color: #f87171; font-size: 13px; margin-top: 6px; display: none; }
+    .gate-fine-print { margin-top: 14px; font-size: 12px; color: var(--text2); }
+    #content { display: none; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; }
+    .logo span { color: var(--lime); }
+    .header-cta { background: var(--accent); color: #fff; text-decoration: none; border-radius: 8px; padding: 9px 18px; font-size: 14px; font-weight: 600; transition: opacity 0.2s; }
+    .header-cta:hover { opacity: 0.88; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+    h1 .highlight { color: var(--lime); }
+    .subhead { font-size: 18px; color: var(--text2); max-width: 600px; margin-bottom: 40px; line-height: 1.6; }
+    .stats { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 56px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    .stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--lime); }
+    .stat-label { font-size: 13px; color: var(--text2); }
+    .section { margin-bottom: 52px; }
+    .section h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .section > p, .section > .intro { color: var(--text2); font-size: 15px; margin-bottom: 24px; line-height: 1.7; }
+    .callout { background: rgba(216,236,106,0.06); border: 1px solid rgba(216,236,106,0.2); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+    .callout p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+    .callout strong { color: var(--lime); }
+    .steps { display: flex; flex-direction: column; gap: 12px; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .step-day { background: var(--accent); color: #fff; border-radius: 8px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; flex-shrink: 0; }
+    .step-theme { font-size: 16px; font-weight: 700; }
+    .step-time { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+    .step p { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 10px; }
+    .prompt-block { background: #0d0d10; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 18px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; color: #c4c4cc; line-height: 1.7; margin-top: 10px; white-space: pre-wrap; }
+    .template-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 12px; }
+    .template-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .template-tag { background: rgba(91,111,255,0.15); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 6px; }
+    .template-title { font-size: 15px; font-weight: 700; }
+    .template-desc { font-size: 13px; color: var(--text2); margin-bottom: 10px; line-height: 1.5; }
+    .tier-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    @media (max-width: 600px) { .tier-grid { grid-template-columns: 1fr; } }
+    .tier-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .tier-card .tier-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .tier-card .tier-name { font-size: 16px; font-weight: 800; color: var(--lime); margin-bottom: 4px; }
+    .tier-card .tier-req { font-size: 13px; color: var(--text2); margin-bottom: 8px; line-height: 1.5; }
+    .tier-card .tier-reward { font-size: 13px; font-weight: 600; color: var(--text); }
+    .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    @media (max-width: 520px) { .roi-grid { grid-template-columns: 1fr; } }
+    .roi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .roi-card .label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .roi-card .val { font-size: 22px; font-weight: 800; }
+    .roi-card .val.red { color: #f87171; }
+    .roi-card .val.green { color: var(--lime); }
+    .cta-section { background: linear-gradient(135deg, rgba(91,111,255,0.15), rgba(216,236,106,0.08)); border: 1px solid var(--border); border-radius: 16px; padding: 44px 36px; text-align: center; }
+    .cta-section h2 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+    .cta-section p { color: var(--text2); font-size: 16px; margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 10px; padding: 14px 28px; font-size: 16px; font-weight: 700; transition: opacity 0.2s, transform 0.15s; }
+    .cta-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    #float-cta { position: fixed; bottom: 24px; right: 24px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 100px; padding: 12px 22px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 32px rgba(91,111,255,0.35); opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.3s; z-index: 50; }
+    #float-cta.visible { opacity: 1; transform: translateY(0); }
+    #float-cta:hover { opacity: 0.9; }
+    footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; font-size: 13px; color: var(--text2); }
+    footer a { color: var(--text2); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-badge">Free Launch Kit</div>
+    <h2>Turn Your Team Into Your <span>Best Marketing Channel</span></h2>
+    <p>Employee posts get 561% more reach than company pages. Drop your email and get the exact system to launch your advocacy program this week.</p>
+    <ul class="gate-bullets">
+      <li>The 7-day advocacy launch playbook (day-by-day with exact milestones)</li>
+      <li>15 plug-and-play post templates employees can customize in 5 minutes</li>
+      <li>How to get employee buy-in without making it feel like homework</li>
+      <li>The incentive system that keeps momentum going past week one</li>
+      <li>Real results: 47 demos booked in 60 days, $100K+ pipeline from posts</li>
+    </ul>
+    <div class="gate-form" id="gate-form-wrapper">
+      <input type="email" id="gate-email" placeholder="your@email.com" required />
+      <button type="button" id="gate-btn">Get the Free Launch Kit</button>
+      <span id="gate-error">Something went wrong — please try again.</span>
+    </div>
+    <p class="gate-fine-print">No spam. Unsubscribe anytime. By entering your email you're joining Alec's newsletter.</p>
+  </div>
+</div>
+
+<div id="content">
+  <header>
+    <div class="logo">Rally<span>Up</span></div>
+    <a href="https://calendar.app.google/SDA5TMRMbqbPQWEn7" target="_blank" class="header-cta">Book a Demo</a>
+  </header>
+  <main>
+    <p class="eyebrow">The Employee Advocacy Launch Kit</p>
+    <h1>Your Company Page Is a <span class="highlight">Ghost Town.</span> Your Employees Are Not.</h1>
+    <p class="subhead">Employee posts get 561% more reach than company pages. Here's the exact 7-day playbook, 15 templates, and incentive system to activate your team — starting this week.</p>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-num">561%</span><span class="stat-label">more reach vs company page</span></div>
+      <div class="stat"><span class="stat-num">47</span><span class="stat-label">demos in 60 days (Magna5)</span></div>
+      <div class="stat"><span class="stat-num">50M+</span><span class="stat-label">monthly impressions (HubSpot execs)</span></div>
+      <div class="stat"><span class="stat-num">$100k+</span><span class="stat-label">pipeline from posts (Cisco)</span></div>
+    </div>
+
+    <div class="callout">
+      <p><strong>The uncomfortable truth:</strong> your best marketing channel isn't your marketing team. It's your entire company. One company page post reaches 2-5% of followers. One employee post reaches their entire network plus gets algorithmic boost. Every week you don't activate them, your competitors are.</p>
+    </div>
+
+    <div class="section">
+      <h2>Part 1: The 7-Day Launch Sprint</h2>
+      <p class="intro">Goal: get 5 employees active and generate your first 1,000 impressions. The Program Lead posts daily instructions in your designated Slack or Teams channel each morning. Each day has one task, one theme, and a time budget under 20 minutes.</p>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-header"><div class="step-day">Day 1</div><div class="step-theme">The Kickoff</div></div>
+          <div class="step-time">Time required: 5 minutes</div>
+          <p>The CEO or Head of Growth sends the official announcement. Critical: it must focus on employee benefits (personal brand building), not just company benefits. Nobody cares about the company's pipeline. They care about their own career.</p>
+          <p><strong style="color:var(--text);">The announcement script:</strong></p>
+          <div class="prompt-block">Subject: We want to make you famous (seriously)
+
+Team — we're launching an initiative to help you build your personal brands on LinkedIn.
+
+Why? Because people trust people, not logos. When you win, we win.
+
+We're not asking you to become influencers. We just want to help you share the smart work you're already doing. And to make it fun, we've set up rewards for everyone who participates.
+
+Task for today: join the #linkedin-sprint channel. That's it.</div>
+          <p style="margin-top:10px; font-size:13px; color:var(--text2);">The only goal of Day 1 is to get people in the channel. Don't ask for posts yet.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-header"><div class="step-day">Day 2</div><div class="step-theme">The 15-Minute Makeover</div></div>
+          <div class="step-time">Time required: 15 minutes</div>
+          <p>Everyone updates their profile visuals so they don't look like ghost accounts. Ghost profiles kill engagement before a post even starts.</p>
+          <p><strong style="color:var(--text);">The 3-item checklist:</strong></p>
+          <div class="prompt-block">[ ] Banner: download the company banner from [Google Drive link] and upload it to your profile
+[ ] Headline: change from just "[Job Title]" to "[Job Title] @ [Company] | Building [Product] for [Audience]"
+[ ] URL: go to Contact Info > Edit custom URL and remove the random numbers from your profile URL</div>
+        </div>
+
+        <div class="step">
+          <div class="step-header"><div class="step-day">Day 3</div><div class="step-theme">The Hand-Raiser Post</div></div>
+          <div class="step-time">Time required: 10 minutes</div>
+          <p>First post. Low pressure — it's just an introduction. Give everyone the exact template to customize. The goal is to break the ice, not go viral.</p>
+          <div class="prompt-block">I realized I've been on LinkedIn for years but rarely post about what I actually do.
+
+I'm currently working as a [Role] at [Company].
+
+The best part? I get to work on [Specific Problem] for [Customer Type].
+
+I'm going to start sharing more learnings about [Industry Topic] here. Connect with me if you're interested in that space. 👋</div>
+        </div>
+
+        <div class="step">
+          <div class="step-header"><div class="step-day">Day 4</div><div class="step-theme">The Algorithm Warm-Up</div></div>
+          <div class="step-time">Time required: 15 minutes</div>
+          <p>You can't just post — you have to engage. LinkedIn's algorithm rewards accounts that give before they take. This is the day everyone builds their engagement muscle.</p>
+          <p><strong style="color:var(--text);">The 3-3-1 Rule:</strong></p>
+          <div class="prompt-block">[ ] Comment on 3 industry influencers' posts (add real value, not just "Great post!")
+[ ] Comment on 3 colleagues' posts from Day 3
+[ ] Send 1 connection request to someone you admire in your industry</div>
+        </div>
+
+        <div class="step">
+          <div class="step-header"><div class="step-day">Day 5</div><div class="step-theme">The Value Drop</div></div>
+          <div class="step-time">Time required: 20 minutes</div>
+          <p>Second post — this one demonstrates expertise. The rule: do not sell anything. Just teach one small thing or share one interesting resource. Use Template A or B from Part 2 below.</p>
+          <p style="font-size: 13px; color: var(--text2);">The goal is a post that makes someone think "I'm glad I follow this person." That's the whole benchmark.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-header"><div class="step-day">Day 6</div><div class="step-theme">The Ghostbuster Protocol</div></div>
+          <div class="step-time">Time required: 10 minutes</div>
+          <p>Don't post and ghost. Engagement on your own posts is what tells the algorithm to keep pushing your content. This day is pure engagement maintenance.</p>
+          <div class="prompt-block">[ ] Check notifications on Day 3 and Day 5 posts
+[ ] Reply to every single comment
+[ ] Pro tip: end your reply with a question to keep the thread alive</div>
+        </div>
+
+        <div class="step">
+          <div class="step-header"><div class="step-day">Day 7</div><div class="step-theme">The Winners Circle</div></div>
+          <div class="step-time">Time required: 5 minutes</div>
+          <p>The Program Lead posts results in Slack. Celebrate publicly. This is what creates the social proof that pulls in the people who were watching but didn't participate in Week 1.</p>
+          <div class="prompt-block">Shoutout to [Employee] for the post with the most views this week!
+Shoutout to [Employee] for the most insightful comment!
+
+Week 1 results: [X total impressions], [X new followers across the team], [X comments received]
+
+Who's in for Week 2?</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Part 2: 15 Plug-and-Play Post Templates</h2>
+      <p class="intro">For employees who say "I don't know what to write." Each template is low-pressure, customizable in under 5 minutes, and designed to perform without requiring anyone to be a "content creator."</p>
+
+      <div class="template-card">
+        <div class="template-header"><div class="template-tag">Option A</div><div class="template-title">The Signal Boost</div></div>
+        <div class="template-desc">Use when you read something interesting but don't know what to add. You act as a curator, not an author. Zero pressure.</div>
+        <div class="prompt-block">I just read an interesting article by [Author] about [Topic].
+
+One line really stood out: "[Quote from article]"
+
+It made me realize that in [Your Industry], we often focus too much on [X] and not enough on [Y].
+
+If you're working in [Industry], worth a read. Link in the comments 👇</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-header"><div class="template-tag">Option B</div><div class="template-title">The Team Shoutout</div></div>
+        <div class="template-desc">Use when you want to post but don't want to talk about yourself. It feels like an internal Slack message — but publicly builds your employer brand.</div>
+        <div class="prompt-block">People often ask me what the best part of working at [Company] is.
+
+Honestly? It's the people.
+
+Specifically, I want to shout out [Tag Colleague].
+
+This week, they helped me [specific task they helped with]. It's rare to find colleagues who are both talented at [Skill A] and willing to help with [Skill B].
+
+Grateful to be on this team. 🚀</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-header"><div class="template-tag">Option C</div><div class="template-title">The One Lesson</div></div>
+        <div class="template-desc">Use when you learned a small fact or tip. Under 100 words, helpful, and done in 3 minutes.</div>
+        <div class="prompt-block">I learned something new about [Topic] today.
+
+I always thought [Common Belief].
+
+But it turns out that [New Fact or Stat].
+
+This changes how I'm going to approach [Specific Task] going forward.
+
+Has anyone else experienced this?</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-header"><div class="template-tag">Option D</div><div class="template-title">The Behind the Scenes</div></div>
+        <div class="template-desc">People are curious about how things get built. This template pulls back the curtain on your day-to-day without oversharing.</div>
+        <div class="prompt-block">Something most people don't know about working in [Role/Industry]:
+
+[Surprising or counterintuitive thing about your job]
+
+What I actually spend most of my time doing: [Honest answer]
+
+What people think I do: [Funny or ironic answer]
+
+If you're thinking about a career in [field], here's what to actually expect: [1-2 sentences of real advice]</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-header"><div class="template-tag">Option E</div><div class="template-title">The Contrarian Take</div></div>
+        <div class="template-desc">High engagement. Use when you disagree with common advice in your industry. Keep it evidence-based.</div>
+        <div class="prompt-block">Unpopular opinion: [Common advice in your field] is actually bad advice.
+
+Here's why:
+
+[Reason 1]
+[Reason 2]
+[Reason 3]
+
+What actually works instead: [Your alternative]
+
+I've seen this firsthand at [Company/in my career] — [1 sentence of proof].
+
+Disagree? Tell me why in the comments.</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-header"><div class="template-tag">Option F</div><div class="template-title">The Customer Win</div></div>
+        <div class="template-desc">Celebrate a customer outcome without it reading like a press release. Make the customer the hero, not your product.</div>
+        <div class="prompt-block">One of our customers just [achieved specific outcome].
+
+6 months ago they were dealing with [problem].
+
+Here's what changed: [1-2 sentences on the solution — keep it human, not salesy]
+
+The part that stuck with me: [Quote or moment from the customer interaction]
+
+This is why I show up every day. 🙌</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-header"><div class="template-tag">Option G</div><div class="template-title">The Numbers Post</div></div>
+        <div class="template-desc">Data-driven posts get strong engagement. Use a metric from your work that's surprising or counterintuitive.</div>
+        <div class="prompt-block">[Surprising stat about your industry or role]
+
+I was shocked when I first saw this number.
+
+What it means for [audience]: [1-2 sentence explanation]
+
+What most companies do about it: [Common response]
+
+What actually moves the needle: [Better approach]
+
+If you're working in [space], save this.</div>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <h2>Part 3: The Incentive System That Actually Works</h2>
+      <p class="intro">Treat content creation like a sales channel. That means you measure it, reward it, and make winning public. Here's a 3-part incentive architecture that keeps momentum going past the first sprint.</p>
+
+      <p style="font-size: 15px; color: var(--text2); margin-bottom: 20px; line-height: 1.7;"><strong style="color: var(--text);">The philosophy:</strong> your personal brand stays with you forever — that's the biggest reward. But to make the daily grind fun, layer in a gamified tier system that rewards consistency first, performance second.</p>
+
+      <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 16px; color: var(--text);">Tier 1: Monthly Habits (Consistency Rewards)</h3>
+      <p style="font-size: 14px; color: var(--text2); margin-bottom: 16px;">Hit these targets to unlock automatic rewards — no competition, just execution.</p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-label">Starter</div>
+          <div class="tier-name">4 posts/month</div>
+          <div class="tier-req">1 post per week for a full month</div>
+          <div class="tier-reward">$25 UberEats voucher</div>
+        </div>
+        <div class="tier-card">
+          <div class="tier-label">Builder</div>
+          <div class="tier-name">2 posts/week + 50 comments</div>
+          <div class="tier-req">Consistent posting plus real engagement</div>
+          <div class="tier-reward">Company swag (hoodie)</div>
+        </div>
+        <div class="tier-card">
+          <div class="tier-label">Influencer</div>
+          <div class="tier-name">1 qualified lead generated</div>
+          <div class="tier-req">Any inbound lead that traces back to a post</div>
+          <div class="tier-reward">"Day Off" card — half-day Friday of your choice</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 16px; margin-top: 28px; color: var(--text);">Tier 2: Quarterly Awards (Performance)</h3>
+      <p style="font-size: 14px; color: var(--text2); margin-bottom: 16px;">Awarded at the all-hands meeting. Three awards, publicly celebrated.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-header"><div class="step-day" style="background: #D8EC6A; color: #09090b;">Lead Gen Hero</div></div>
+          <p><strong style="color:var(--text);">Criteria:</strong> the person who generates the most qualified leads tracked via DMs or "how did you hear about us?" responses.</p>
+          <p><strong style="color:var(--text);">Prize:</strong> $500 cash bonus OR a round-trip flight voucher.</p>
+        </div>
+        <div class="step">
+          <div class="step-header"><div class="step-day" style="background: #a1a1aa; color: #09090b;">Viral King/Queen</div></div>
+          <p><strong style="color:var(--text);">Criteria:</strong> the single post with the highest impressions in the quarter.</p>
+          <p><strong style="color:var(--text);">Prize:</strong> LinkedIn Premium subscription paid by company for 1 year.</p>
+        </div>
+        <div class="step">
+          <div class="step-header"><div class="step-day" style="background: #92400e; color: #fafafa;">Culture Carrier</div></div>
+          <p><strong style="color:var(--text);">Criteria:</strong> voted by the team — the person who engages and supports colleagues the most.</p>
+          <p><strong style="color:var(--text);">Prize:</strong> dinner for two at a top-tier local restaurant ($200 value).</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 16px; margin-top: 28px; color: var(--text);">Tier 3: The Team Goal (Co-op Mode)</h3>
+      <div class="callout">
+        <p><strong>Q1 Target:</strong> if the combined team reaches 100,000 impressions on LinkedIn this quarter, the company sponsors a Team Experience Day — go-karting, wine tasting, or spa day. Work stops at 12pm. If we win, we all win.</p>
+      </div>
+
+      <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 12px; color: var(--text);">How to Track Points</h3>
+      <div class="prompt-block">Consistency: mark your posts in #linkedin-tracking with the tag #posted
+Leads: screenshot the DM or email intro and send it to Marketing
+Impressions: submit your analytics screenshot on the last day of the month via [Typeform/Google Form link]</div>
+    </div>
+
+    <div class="section">
+      <h2>The Math Companies Are Ignoring</h2>
+      <div class="roi-grid">
+        <div class="roi-card"><div class="label">LinkedIn Ads (avg annual spend)</div><div class="val red">$50-200k/yr</div></div>
+        <div class="roi-card"><div class="label">AI training workshops (per team)</div><div class="val red">$2-5k/team</div></div>
+        <div class="roi-card"><div class="label">Gong's ad budget vs employee posts</div><div class="val red">$2M/yr ads</div></div>
+        <div class="roi-card"><div class="label">Cost to run this advocacy program</div><div class="val green">Near $0</div></div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2>Your Team Should Be on LinkedIn.<br>RallyUp Makes It Automatic.</h2>
+      <p>RallyUp is the SaaS that gets your whole team posting on LinkedIn — consistently, in their own voice, without anyone opening a blank doc. One platform. Your entire company building pipeline from content.</p>
+      <a href="https://calendar.app.google/SDA5TMRMbqbPQWEn7" target="_blank" class="cta-btn">Book a Free Call with Alec →</a>
+    </div>
+  </main>
+  <footer><p>Built by <a href="https://rallyup.team" target="_blank">RallyUp</a></p></footer>
+</div>
+
+<a href="https://calendar.app.google/SDA5TMRMbqbPQWEn7" target="_blank" id="float-cta">Book a Free Call</a>
+
+<script>
+  const LS_KEY  = 'rallyup_lm_advocacy';
+  const gate    = document.getElementById('gate');
+  const content = document.getElementById('content');
+
+  function unlock() {
+    gate.classList.add('unlocking');
+    setTimeout(() => { gate.style.display = 'none'; content.style.display = 'block'; }, 500);
+  }
+
+  if (localStorage.getItem(LS_KEY)) { gate.style.display = 'none'; content.style.display = 'block'; }
+
+  const btn   = document.getElementById('gate-btn');
+  const input = document.getElementById('gate-email');
+  const err   = document.getElementById('gate-error');
+
+  btn.addEventListener('click', async function() {
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      err.textContent = 'Please enter a valid email address.';
+      err.style.display = 'block';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Unlocking...';
+    err.style.display = 'none';
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (res.ok) { localStorage.setItem(LS_KEY, '1'); unlock(); }
+      else { const data = await res.json().catch(() => ({})); throw new Error(data.error || 'Subscribe failed'); }
+    } catch(ex) {
+      console.warn('Subscribe error:', ex);
+      err.textContent = 'Something went wrong — please try again.';
+      err.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Get the Free Launch Kit';
+    }
+  });
+
+  const floatBtn = document.getElementById('float-cta');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrolled > 0.45) floatBtn.classList.add('visible');
+    else floatBtn.classList.remove('visible');
+  });
+</script>
+</body>
+</html>
